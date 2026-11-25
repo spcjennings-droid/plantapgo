@@ -88,6 +88,7 @@
         .videos { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
         .videos .video { max-width: none; }
         .video-label { color: var(--amber); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; font-size: 13px; margin-bottom: 10px; }
+        .videos.single { grid-template-columns: 1fr; max-width: 860px; }
         @media (max-width: 760px) { .videos { grid-template-columns: 1fr; } }
         .about { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 32px; align-items: start; }
         .about p { color: var(--muted); margin-bottom: 14px; }
@@ -182,7 +183,7 @@
         <section id="tutorial">
             <div class="wrap">
                 <h2>Watch the full tutorial</h2>
-                <p class="sub">Every WayPoint feature, step by step. Pick your phone, then use the chapters to jump to the part you need.</p>
+                <p class="sub" id="tutorialSub">Every WayPoint feature, step by step. Pick your phone, then use the chapters to jump to the part you need.</p>
                 <div class="videos" id="tutorialVideos">
                     <div class="video-item" id="tutorial-iphone">
                         <p class="video-label">iPhone</p>
@@ -198,11 +199,18 @@
                     </div>
                 </div>
                 <script>
-                    // On an Android phone, show the Android video first.
-                    if (/Android/i.test(navigator.userAgent)) {
-                        var v = document.getElementById('tutorialVideos');
-                        v.insertBefore(document.getElementById('tutorial-android'), v.firstChild);
-                    }
+                    // Show the tutorial for the visitor's phone. Computers see both.
+                    (function () {
+                        var ua = navigator.userAgent.toLowerCase();
+                        var onAndroid = ua.indexOf('android') > -1;
+                        var onIOS = /iphone|ipad|ipod/.test(ua) ||
+                                    (ua.indexOf('macintosh') > -1 && navigator.maxTouchPoints > 1); // iPadOS
+                        if (!onAndroid && !onIOS) return;
+                        document.getElementById(onIOS ? 'tutorial-android' : 'tutorial-iphone').classList.add('hidden');
+                        document.getElementById('tutorialVideos').classList.add('single');
+                        document.getElementById('tutorialSub').textContent =
+                            'Every WayPoint feature, step by step. Use the chapters to jump to the part you need.';
+                    })();
                 </script>
             </div>
         </section>
