@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>WayPoint User Guide</title>
-<meta name="description" content="Download the free WayPoint user guide for Android: adding stops, optimizing routes, Google Maps, sharing, Saved Places, Pro and troubleshooting.">
+<meta name="description" content="Download the free WayPoint user guide for iPhone or Android: adding stops, optimizing routes, Google Maps and Apple Maps, sharing, Saved Places, Pro and troubleshooting.">
 <meta property="og:title" content="WayPoint User Guide">
 <meta property="og:description" content="Free step-by-step guide to WayPoint — Plan. Tap. Go.">
 <meta property="og:image" content="https://plantapgo.com/og-image.png?v=2">
@@ -24,6 +24,9 @@
   .card p { margin:0; color:var(--muted); font-size:15px; }
   .card .grow { flex:1; }
   .btn { display:inline-block; background:var(--amber); color:var(--navy); font-weight:800; text-decoration:none; padding:12px 18px; border-radius:10px; white-space:nowrap; }
+  .hidden { display:none !important; }
+  .other { text-align:center; margin:4px 0 0; font-size:15px; color:var(--muted); }
+  .other a { color:var(--navy); font-weight:700; }
   .btn.off { background:#e4e5ea; color:#80838f; pointer-events:none; }
   ul { line-height:1.7; padding-left:20px; }
   .more { background:#fff; border-radius:14px; padding:18px 22px; margin-top:22px; }
@@ -41,7 +44,7 @@
   <h1>WayPoint User Guide</h1>
   <p class="lead">A free, step-by-step guide with screenshots. Download it, read it on your phone, or print it.</p>
 
-  <div class="card">
+  <div class="card" id="guide-android">
     <div class="ico">🤖</div>
     <div class="grow">
       <h2>WayPoint for Android</h2>
@@ -50,7 +53,7 @@
     <a class="btn" href="WayPoint_Android_User_Guide.pdf" download>Download</a>
   </div>
 
-  <div class="card">
+  <div class="card" id="guide-iphone">
     <div class="ico">📱</div>
     <div class="grow">
       <h2>WayPoint for iPhone</h2>
@@ -59,11 +62,13 @@
     <a class="btn" href="WayPoint_iOS_User_Guide.pdf" download>Download</a>
   </div>
 
+  <p class="other hidden" id="other"><a href="#" id="other-link">Show the guide for the other phone too</a></p>
+
   <div class="more">
     <strong>What's inside</strong>
     <ul>
       <li>Adding stops by typing or sharing from Google Maps, Yelp, Zillow and more</li>
-      <li>Optimizing your route and driving it with Google Maps or Waze</li>
+      <li>Optimizing your route and driving it with Google Maps, Waze or Apple Maps (iPhone)</li>
       <li>Saved Places, Saved Routes and Stop History</li>
       <li>Sharing routes and places, and WayPoint Pro</li>
       <li>Settings, troubleshooting and FAQ</li>
@@ -75,5 +80,25 @@
   <a href="/">plantapgo.com</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a><br>
   © 2026 SpcJenn LLC · Veteran Owned 🇺🇸
 </footer>
+<script>
+  // Phones see only their own guide; computers see both.
+  (function () {
+    var ua = navigator.userAgent.toLowerCase();
+    var onAndroid = ua.indexOf('android') > -1;
+    var onIOS = /iphone|ipad|ipod/.test(ua) ||
+                (ua.indexOf('macintosh') > -1 && navigator.maxTouchPoints > 1); // iPadOS
+    if (!onAndroid && !onIOS) return;
+    var otherId = onIOS ? 'guide-android' : 'guide-iphone';
+    document.getElementById(otherId).classList.add('hidden');
+    var link = document.getElementById('other-link');
+    link.textContent = onIOS ? 'Looking for the Android guide?' : 'Looking for the iPhone guide?';
+    document.getElementById('other').classList.remove('hidden');
+    link.addEventListener('click', function (e) {
+      e.preventDefault();
+      document.getElementById(otherId).classList.remove('hidden');
+      document.getElementById('other').classList.add('hidden');
+    });
+  })();
+</script>
 </body>
 </html>

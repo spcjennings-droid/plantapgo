@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>WayPoint by SpcJenn LLC — Multi-Stop Route Planner</title>
-    <meta name="description" content="WayPoint is a multi-stop route planner for iPhone and Android from SpcJenn LLC, a veteran-owned Florida company. Add stops from any app, optimize the order, and go. No sign-up.">
+    <meta name="description" content="Multi-stop route planner for iPhone and Android. Add stops from any app, tap Optimize, and go. Errands, day trips, and food on the way. Free, no sign-up.">
     <link rel="canonical" href="https://plantapgo.com/">
     <link rel="icon" href="img/icon-192.png">
     <meta property="og:type" content="website">
@@ -31,6 +31,20 @@
         "postalCode": "32550",
         "addressCountry": "US"
       }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "WayPoint",
+      "alternateName": "WayPoint – Plan. Tap. Go.",
+      "url": "https://plantapgo.com/",
+      "applicationCategory": "TravelApplication",
+      "operatingSystem": "iOS, Android",
+      "description": "Multi-stop route planner. Add stops from the apps you already use, tap Optimize, and navigate each stop in Google Maps, Apple Maps, or Waze. Basic is free with up to 5 stops per route; Pro adds 10 stops and route sharing.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "publisher": { "@type": "Organization", "name": "SpcJenn LLC", "url": "https://plantapgo.com" }
     }
     </script>
     <style>
@@ -90,6 +104,11 @@
         .video-label { color: var(--amber); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; font-size: 13px; margin-bottom: 10px; }
         .videos.single { grid-template-columns: 1fr; max-width: 860px; }
         @media (max-width: 760px) { .videos { grid-template-columns: 1fr; } }
+        .pillars .card { border-top: 3px solid var(--amber); }
+        .pillars .tagline { color: var(--amber); font-weight: 700; font-size: 15px; margin-bottom: 8px; }
+        .chip { display: inline-block; margin-top: 12px; margin-right: 6px; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; letter-spacing: 0.03em; }
+        .chip.live { background: rgba(39,174,96,0.18); color: #6fdc9b; }
+        .chip.next { background: rgba(255,255,255,0.08); color: var(--muted); }
         .about { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 32px; align-items: start; }
         .about p { color: var(--muted); margin-bottom: 14px; }
         .contact-card p { color: var(--text); margin-bottom: 8px; font-size: 15px; }
@@ -117,6 +136,7 @@
                 <li><a href="#features">Features</a></li>
                 <li><a href="#how">How it works</a></li>
                 <li><a href="#tutorial">Tutorial</a></li>
+                <li><a href="#pricing">Pricing</a></li>
                 <li><a href="guide/">User Guide</a></li>
                 <li><a href="#about">About</a></li>
                 <li><a href="#contact">Contact</a></li>
@@ -129,7 +149,7 @@
             <div>
                 <p class="eyebrow">Multi-stop route planner · iPhone &amp; Android</p>
                 <h1>Plan your whole day of stops. Tap once. Go.</h1>
-                <p class="lead">WayPoint puts your errands, showings, deliveries, and road-trip stops in the best order, then hands each one to the navigation app you already use. No sign-up. No account.</p>
+                <p class="lead">WayPoint puts your errands, house showings, day trips, and food stops in the best order, then hands each one to the navigation app you already use. No sign-up. No account.</p>
 
                 <p id="msg" class="msg">WayPoint is coming soon to iPhone and Android.</p>
                 <div class="ctas">
@@ -142,10 +162,22 @@
             <img class="phone" src="img/screen-optimize.jpg" alt="WayPoint showing an optimized list of stops with drive distance and time to each stop">
         </div>
 
-        <section id="features" class="alt">
+        <section id="pillars" class="alt">
+            <div class="wrap">
+                <h2>One app for every multi-stop day</h2>
+                <p class="sub">Errands, Adventures, and Food on the way. Plan. Tap. Go.</p>
+                <div class="grid pillars">
+                    <div class="card"><span class="icon">🛒</span><h3>Errands</h3><p class="tagline">Not just the shortest route. The smartest one.</p><p>Type or share your stops, tap Optimize, and get the best order with the distance and drive time to each one.</p><span class="chip live">Live now</span></div>
+                    <div class="card"><span class="icon">🗺️</span><h3>Adventures</h3><p class="tagline">Load a tour. Just go.</p><p>Plan a day trip, a scenic loop, or a Christmas lights drive, and Return to Origin brings you home. Pro users can share the whole route with one link.</p><span class="chip live">Live now</span><span class="chip next">Tour Mode coming soon</span></div>
+                    <div class="card"><span class="icon">🌮</span><h3>Food on the way</h3><p class="tagline">Find something good on the way.</p><p>Plan a taco crawl, a brewery tour, or a bakery run as a route: optimized, saved, and ready to share.</p><span class="chip live">Live now</span><span class="chip next">On the Way finder coming soon</span></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="features">
             <div class="wrap">
                 <h2>Everything a multi-stop day needs</h2>
-                <p class="sub">Built for everyday errands, real-estate showings, food road trips, and anyone with more than one place to be.</p>
+                <p class="sub">Built for errands, house showings, day trips, food stops, and anyone with more than one place to be.</p>
                 <div class="grid">
                     <div class="card"><span class="icon">📲</span><h3>Add stops from any app</h3><p>Tap Share in Google Maps, Apple Maps, Zillow, Realtor.com, Yelp, Contacts, or a text message and pick WayPoint. The address comes right in.</p></div>
                     <div class="card"><span class="icon">✨</span><h3>One-tap Optimize</h3><p>WayPoint puts your stops in an efficient order and shows the distance and drive time to each one.</p></div>
@@ -157,7 +189,7 @@
             </div>
         </section>
 
-        <section id="how">
+        <section id="how" class="alt">
             <div class="wrap">
                 <h2>How it works</h2>
                 <p class="sub">Three steps from a pile of addresses to a finished day.</p>
@@ -169,19 +201,19 @@
             </div>
         </section>
 
-        <section class="alt">
+        <section>
             <div class="wrap">
                 <h2>See it in action</h2>
-                <p class="sub">Screens from WayPoint on Android.</p>
+                <p class="sub">Screens from WayPoint.</p>
                 <div class="shots">
                     <figure><img src="img/screen-optimize.jpg" alt="Optimized stop list with distances and drive times"><figcaption>Optimized stops with drive times</figcaption></figure>
                     <figure><img src="img/screen-progress.jpg" alt="Completed stops checked off with progress bar full"><figcaption>Check off stops as you go</figcaption></figure>
-                    <figure><img src="img/screen-share.jpg" alt="A shared route opening in WayPoint"><figcaption>Share a route with another WayPoint user</figcaption></figure>
+                    <figure><img src="img/screen-share.jpg" alt="A shared route opening in WayPoint"><figcaption>Share a route with another WayPoint user (Pro)</figcaption></figure>
                 </div>
             </div>
         </section>
 
-        <section id="tutorial">
+        <section id="tutorial" class="alt">
             <div class="wrap">
                 <h2>Watch the full tutorial</h2>
                 <p class="sub" id="tutorialSub">Every WayPoint feature, step by step. Pick your phone, then use the chapters to jump to the part you need.</p>
@@ -213,22 +245,22 @@
                             'Every WayPoint feature, step by step. Use the chapters to jump to the part you need.';
                     })();
                 </script>
-                <p class="sub" style="margin-top: 24px; margin-bottom: 0;">📘 Prefer to read? <a href="guide/">Download the free user guide (PDF)</a> — step-by-step, with screenshots.</p>
+                <p class="sub" style="margin-top: 24px; margin-bottom: 0;">📘 Prefer to read? <a href="guide/">Get the free user guide</a> for iPhone or Android (PDF), step by step with screenshots.</p>
             </div>
         </section>
 
-        <section class="alt">
+        <section id="pricing">
             <div class="wrap">
                 <h2>Free to start. Pro when you need more.</h2>
                 <p class="sub">WayPoint Basic is free. WayPoint Pro is an optional upgrade, purchased through the App Store or Google Play.</p>
                 <div class="tiers">
-                    <div class="card"><h3>Basic: Free</h3><ul><li>Plan and optimize multi-stop routes</li><li>Share stops in from other apps</li><li>Navigate with Google Maps, Apple Maps, or Waze</li><li>Saved Places and Saved Routes</li></ul></div>
-                    <div class="card pro"><h3>Pro</h3><ul><li>More stops per route</li><li>More Saved Places and Saved Routes</li><li>Share routes and places with other WayPoint users</li><li>Everything in Basic</li></ul></div>
+                    <div class="card"><h3>Basic: Free</h3><ul><li>Up to 5 stops per route</li><li>Optimize with distance and drive time</li><li>Share stops in from other apps</li><li>Navigate with Google Maps, Apple Maps, or Waze</li><li>10 Saved Places and 2 Saved Routes</li><li>Open routes others share with you</li></ul></div>
+                    <div class="card pro"><h3>Pro</h3><ul><li>Up to 10 stops per route</li><li>100 Saved Places and 10 Saved Routes</li><li>Share routes and places with a link</li><li>Full Stop History</li><li>Everything in Basic</li></ul></div>
                 </div>
             </div>
         </section>
 
-        <section id="about">
+        <section id="about" class="alt">
             <div class="wrap about">
                 <div>
                     <h2>About SpcJenn LLC</h2>

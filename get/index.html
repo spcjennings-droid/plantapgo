@@ -25,16 +25,20 @@
     <h1>WayPoint</h1>
     <p class="tagline">Plan. Tap. Go.</p>
 
-    <p id="msg" class="msg">Get WayPoint — free on iPhone and Android:</p>
+    <p id="msg" class="msg">Get WayPoint, free on iPhone and Android:</p>
     <a id="ios-btn" class="btn ios" href="#">Download on the App Store</a>
     <span id="ios-soon" class="soon hidden">Coming soon to the App Store</span>
     <a id="android-btn" class="btn android" href="#">Get it on Google Play</a>
+    <span id="android-soon" class="soon hidden">Coming soon to Google Play</span>
 
     <div class="footer">by SpcJenn LLC — Veteran Owned</div>
 
     <script>
-        // ── LAUNCH CHECKLIST: paste WayPoint's App Store ID here once it's approved ──
+        // ── LAUNCH CHECKLIST ──
+        // 1. Paste WayPoint's App Store ID here once it's approved
         var APP_STORE_ID = '';
+        // 2. Change to true once WayPoint is public on Google Play (production)
+        var ANDROID_LIVE = false;
 
         // Campaign tag from the QR code / ad link, e.g. plantapgo.com/get/?src=yt-travel
         var params = new URLSearchParams(window.location.search);
@@ -50,6 +54,11 @@
             : '';
 
         document.getElementById('android-btn').href = playUrl;
+        if (!ANDROID_LIVE) {
+            // Until launch, don't send anyone to a Play listing that isn't public yet
+            document.getElementById('android-btn').classList.add('hidden');
+            document.getElementById('android-soon').classList.remove('hidden');
+        }
         if (appStoreUrl) {
             document.getElementById('ios-btn').href = appStoreUrl;
         } else {
@@ -63,8 +72,12 @@
                     (ua.indexOf('macintosh') > -1 && navigator.maxTouchPoints > 1);
 
         // Phones go straight to their store; computers see both buttons
-        if (isAndroid) {
+        if (isAndroid && ANDROID_LIVE) {
             window.location.replace(playUrl);
+        } else if (isAndroid) {
+            document.getElementById('ios-btn').classList.add('hidden');
+            document.getElementById('ios-soon').classList.add('hidden');
+            document.getElementById('msg').textContent = 'WayPoint for Android is almost here:';
         } else if (isIOS && appStoreUrl) {
             window.location.replace(appStoreUrl);
         } else if (isIOS) {
