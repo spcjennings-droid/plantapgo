@@ -68,13 +68,18 @@
         .eyebrow { color: var(--amber); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; font-size: 13px; margin-bottom: 12px; }
         h1 { font-size: 44px; line-height: 1.12; color: #fff; margin-bottom: 16px; }
         .lead { font-size: 18px; color: var(--muted); margin-bottom: 28px; max-width: 520px; }
-        .ctas { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+        .ctas { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
         .btn { display: inline-block; padding: 14px 24px; border-radius: 12px; text-decoration: none; font-weight: 700; font-size: 16px; }
         .ios { background: var(--amber); color: var(--navy); }
         .android { background: var(--green); color: #fff; }
         .soon { display: inline-block; padding: 12px 20px; border-radius: 12px; color: var(--muted); border: 2px dashed #555b70; font-size: 15px; }
         .msg { color: var(--muted); font-size: 14px; margin-bottom: 12px; }
         .phone { width: 100%; max-width: 300px; margin: 0 auto; display: block; border-radius: 28px; border: 8px solid #151824; box-shadow: 0 20px 50px rgba(0,0,0,0.45); }
+        /* Official store badges (unmodified). Google's file has clear space built in, so it is
+           drawn larger with a negative margin to match the App Store badge's height. */
+        .badge { display: inline-block; line-height: 0; }
+        .badge.apple img { height: 54px; width: auto; display: block; }
+        .badge.google img { height: 80.4px; width: auto; display: block; margin: -13.2px; }
         .hidden { display: none !important; }
 
         /* Sections */
@@ -158,9 +163,9 @@
 
                 <p id="msg" class="msg">WayPoint is coming soon to iPhone and Android.</p>
                 <div class="ctas">
-                    <a id="ios-btn" class="btn ios hidden" href="#">Download on the App Store</a>
+                    <a id="ios-btn" class="badge apple hidden" href="#"><img src="/img/app-store-badge.svg" alt="Download on the App Store"></a>
                     <span id="ios-soon" class="soon">Coming soon to the App Store</span>
-                    <a id="android-btn" class="btn android hidden" href="https://play.google.com/store/apps/details?id=com.spcjenn.waypoint">Get it on Google Play</a>
+                    <a id="android-btn" class="badge google hidden" href="https://play.google.com/store/apps/details?id=com.spcjenn.waypoint"><img src="/img/google-play-badge.png" alt="Get it on Google Play"></a>
                     <span id="android-soon" class="soon">Coming soon to Google Play</span>
                 </div>
             </div>

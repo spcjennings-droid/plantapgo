@@ -18,6 +18,11 @@
         .android { background: #27AE60; color: white; }
         .soon { display: block; margin: 10px auto; padding: 16px 28px; border-radius: 12px; max-width: 280px; color: #aaa; border: 2px dashed #555; font-size: 15px; }
         .footer { margin-top: 40px; color: #777; font-size: 12px; }
+        /* Official store badges (unmodified). Google's file has clear space built in, so it is
+           drawn larger with a negative margin to match the App Store badge's height. */
+        .badge { display: table; margin: 14px auto; line-height: 0; }
+        .badge.apple img { height: 54px; width: auto; display: block; }
+        .badge.google img { height: 80.4px; width: auto; display: block; margin: -13.2px; }
         .hidden { display: none; }
     </style>
 </head>
@@ -26,9 +31,9 @@
     <p class="tagline">Plan. Tap. Go.</p>
 
     <p id="msg" class="msg">Get WayPoint, free on iPhone and Android:</p>
-    <a id="ios-btn" class="btn ios" href="#">Download on the App Store</a>
+    <a id="ios-btn" class="badge apple" href="#"><img src="/img/app-store-badge.svg" alt="Download on the App Store"></a>
     <span id="ios-soon" class="soon hidden">Coming soon to the App Store</span>
-    <a id="android-btn" class="btn android" href="#">Get it on Google Play</a>
+    <a id="android-btn" class="badge google" href="#"><img src="/img/google-play-badge.png" alt="Get it on Google Play"></a>
     <span id="android-soon" class="soon hidden">Coming soon to Google Play</span>
 
     <div class="footer">by SpcJenn LLC — Veteran Owned</div>
@@ -81,6 +86,7 @@
         } else if (isIOS && appStoreUrl) {
             window.location.replace(appStoreUrl);
         } else if (isIOS) {
+            document.getElementById('android-soon').classList.add('hidden');
             document.getElementById('android-btn').classList.add('hidden');
             document.getElementById('msg').textContent = 'WayPoint for iPhone is almost here:';
         }

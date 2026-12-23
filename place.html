@@ -34,6 +34,11 @@
         .legal { margin-top: 8px; }
         .legal a { color: #999; text-decoration: none; }
         .legal a:hover { color: #F4B942; text-decoration: underline; }
+        /* Official store badges (unmodified). Google's file has clear space built in, so it is
+           drawn larger with a negative margin to match the App Store badge's height. */
+        .badge { display: table; margin: 14px auto; line-height: 0; }
+        .badge.apple img { height: 54px; width: auto; display: block; }
+        .badge.google img { height: 80.4px; width: auto; display: block; margin: -13.2px; }
         .hidden { display: none; }
     </style>
 </head>
@@ -47,9 +52,9 @@
     </div>
 
     <p id="msg" class="msg">WayPoint is coming soon to iPhone and Android.</p>
-    <a id="ios-btn" class="btn ios" href="#">Download on the App Store</a>
+    <a id="ios-btn" class="badge apple" href="#"><img src="/img/app-store-badge.svg" alt="Download on the App Store"></a>
     <span id="ios-soon" class="soon hidden">Coming soon to the App Store</span>
-    <a id="android-btn" class="btn android" href="https://play.google.com/store/apps/details?id=com.spcjenn.waypoint">Get it on Google Play</a>
+    <a id="android-btn" class="badge google" href="https://play.google.com/store/apps/details?id=com.spcjenn.waypoint"><img src="/img/google-play-badge.png" alt="Get it on Google Play"></a>
     <span id="android-soon" class="soon hidden">Coming soon to Google Play</span>
 
     <div id="open-wrap" class="hidden">
