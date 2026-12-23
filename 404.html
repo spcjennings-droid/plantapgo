@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="referrer" content="origin">
     <title>WayPoint — Plan. Tap. Go.</title>
     <meta name="description" content="WayPoint: multi-stop trip planning made simple. Free on iPhone and Android.">
     <meta property="og:title" content="WayPoint — Plan. Tap. Go.">
@@ -40,14 +41,16 @@
     <p class="tagline">Plan. Tap. Go.</p>
 
     <div class="card">
-        <p id="card-text">Multi-stop trip planning made simple. Download WayPoint free:</p>
+        <p id="card-text">We couldn't find that page.</p>
         <p id="card-hint" class="hint hidden">After installing, come back and tap the link again to load it.</p>
+        <p id="home-link"><a href="/" style="color:#F4B942">Go to the WayPoint home page</a></p>
     </div>
 
-    <p id="msg" class="msg">Get WayPoint — available on iOS and Android:</p>
+    <p id="msg" class="msg">WayPoint is coming soon to iPhone and Android.</p>
     <a id="ios-btn" class="btn ios" href="#">Download on the App Store</a>
     <span id="ios-soon" class="soon hidden">Coming soon to the App Store</span>
     <a id="android-btn" class="btn android" href="https://play.google.com/store/apps/details?id=com.spcjenn.waypoint">Get it on Google Play</a>
+    <span id="android-soon" class="soon hidden">Coming soon to Google Play</span>
 
     <div id="open-wrap" class="hidden">
         <p class="small">Already have WayPoint?</p>
@@ -56,13 +59,15 @@
 
     <div class="footer">
         by SpcJenn LLC — Veteran Owned
-        <div class="legal"><a href="https://sites.google.com/view/waypointapp/privacy-policy">Privacy</a> · <a href="https://sites.google.com/view/waypointapp/terms-of-service">Terms</a></div>
+        <div class="legal"><a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></div>
     </div>
 
     <script>
         // ── LAUNCH CHECKLIST: paste WayPoint's App Store ID here once it's approved ──
         // Example: https://apps.apple.com/app/id1234567890  →  APP_STORE_ID = '1234567890'
         var APP_STORE_ID = '';
+        // Change to true once WayPoint is public on Google Play (same switch in index.html and get/index.html)
+        var ANDROID_LIVE = false;
 
         var ua = navigator.userAgent.toLowerCase();
         var isAndroid = ua.indexOf('android') > -1;
@@ -82,13 +87,19 @@
             hide('ios-btn');
             show('ios-soon');
         }
+        // Google Play button: real link once live, otherwise "Coming soon"
+        if (!ANDROID_LIVE) {
+            hide('android-btn');
+            show('android-soon');
+        }
 
         // Shared route / place links: explain what happened, offer to open the app
         if (isRoute || isPlace) {
             document.getElementById('card-text').textContent = isRoute
-                ? 'Someone shared a route with you in WayPoint. Download WayPoint free to open it:'
-                : 'Someone shared a place with you in WayPoint. Download WayPoint free to open it:';
+                ? 'Someone shared a route with you in WayPoint. Open it in the WayPoint app.'
+                : 'Someone shared a place with you in WayPoint. Open it in the WayPoint app.';
             show('card-hint');
+            hide('home-link');
 
             // Only offered as a button (never automatic), so people without the app
             // don't get Safari's "address is invalid" error.
@@ -101,13 +112,15 @@
 
         // Show only the right store on a phone; both on a computer
         var msg = document.getElementById('msg');
+        if (APP_STORE_ID || ANDROID_LIVE) msg.textContent = 'Get WayPoint free:';
         if (isIOS) {
             hide('android-btn');
-            msg.textContent = 'Get WayPoint for iPhone:';
+            hide('android-soon');
+            msg.textContent = APP_STORE_ID ? 'Get WayPoint for iPhone:' : 'WayPoint is coming soon to iPhone.';
         } else if (isAndroid) {
             hide('ios-btn');
             hide('ios-soon');
-            msg.textContent = 'Get WayPoint for Android:';
+            msg.textContent = ANDROID_LIVE ? 'Get WayPoint for Android:' : 'WayPoint is coming soon to Android.';
         }
     </script>
 </body>
